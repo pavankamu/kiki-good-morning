@@ -1,0 +1,275 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Good Morning Kiki 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #d5eaff, #fce1f0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.box {
+    background: rgba(255,255,255,0.85);
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 25px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(130,120,170,0.2);
+}
+
+h1 {
+    color: #e879ad;
+}
+
+h2 {
+    color: #647da8;
+}
+
+p {
+    color: #888;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 14px 0;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(90deg,#ffacd0,#a9d5ff);
+    color: #554b69;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 5px 15px #e9c6e0;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #f5bad7;
+    border-radius: 12px;
+    font-size: 15px;
+    margin: 15px 0;
+}
+
+#content {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+#music {
+    margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Hey Kiki! 🌷</h1>
+
+<p>A little something for you 💗</p>
+
+<div id="music">
+<p>🎵 Your little background music</p>
+
+<iframe
+src="https://open.spotify.com/embed/track/5J4ZkQpzMUFojo1CtAZYpn"
+width="100%"
+height="152"
+frameborder="0"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+</div>
+
+<hr style="border:1px solid #f5d9eb;margin:25px 0;">
+
+<div id="content">
+
+<h2 id="question">1. How are your periods?</h2>
+
+<div id="options">
+
+<button onclick="periods('Fine')">A. Fine 💗</button>
+
+<button onclick="periods('Not fine')">B. Not fine 🥺</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let artist = "";
+
+function transition(callback) {
+
+const content = document.getElementById("content");
+
+content.classList.add("fade");
+
+setTimeout(() => {
+callback();
+content.classList.remove("fade");
+}, 400);
+
+}
+
+function periods(answer) {
+
+transition(() => {
+
+if(answer === "Not fine") {
+document.getElementById("question").innerHTML =
+"Take care of yourself, Kiki! 💗";
+} else {
+document.getElementById("question").innerHTML =
+"Glad to hear that! 🌸";
+}
+
+document.getElementById("options").innerHTML = `
+<button onclick="mood()">Continue 💗</button>
+`;
+
+});
+
+}
+
+function mood() {
+
+transition(() => {
+
+document.getElementById("question").innerHTML =
+"2. How is your mood today?";
+
+document.getElementById("options").innerHTML = `
+<button onclick="artistQuestion()">A. Gud 💗</button>
+<button onclick="artistQuestion()">B. Gud Gud 🦋</button>
+`;
+
+});
+
+}
+
+function artistQuestion() {
+
+transition(() => {
+
+document.getElementById("question").innerHTML =
+"3. Who is your favourite artist?";
+
+document.getElementById("options").innerHTML = `
+<button onclick="songQuestion('Ariana Grande')">
+A. Ariana Grande 🎤
+</button>
+
+<button onclick="songQuestion('Sabrina Carpenter')">
+B. Sabrina Carpenter 🎀
+</button>
+`;
+
+});
+
+}
+
+function songQuestion(choice) {
+
+artist = choice;
+
+transition(() => {
+
+document.getElementById("question").innerHTML =
+"4. Which song by " + artist +
+" feels good and nostalgic? 🎶";
+
+document.getElementById("options").innerHTML = `
+<input type="text" id="songAnswer"
+placeholder="Write your favourite song here...">
+
+<button onclick="foodQuestion()">Submit 💗</button>
+`;
+
+});
+
+}
+
+function foodQuestion() {
+
+let song = document.getElementById("songAnswer").value.trim();
+
+if(song === "") {
+alert("Tell me your favourite song first! 🎵");
+return;
+}
+
+transition(() => {
+
+document.getElementById("question").innerHTML =
+"5. What's your favourite food? 🍽️";
+
+document.getElementById("options").innerHTML = `
+<button onclick="goodMorning()">A. Dal Makhani 🍛</button>
+<button onclick="goodMorning()">B. Khana 😂</button>
+`;
+
+});
+
+}
+
+function goodMorning() {
+
+transition(() => {
+
+document.getElementById("question").innerHTML = "";
+
+document.getElementById("options").innerHTML = `
+<h1 style="font-size:32px;">
+GOOD MORNING KIKI! 🌷
+</h1>
+
+<p style="font-size:19px;">
+Hope your day is as beautiful as you! 💗
+</p>
+
+<p>
+Take care, keep smiling and have an amazing day! 🦋
+</p>
+
+<h1>🌸 💗 🌸</h1>
+`; 
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
+```
